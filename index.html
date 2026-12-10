@@ -256,20 +256,20 @@ input::placeholder{color:#9FC1CC}
    <label class="ck"><input type="checkbox" id="lgpd" required><span>Autorizo a FASS Educação a entrar em contato comigo sobre esta turma, pelos dados acima.</span></label>
    <p class="err" id="err" role="alert"></p>
    <button class="btn" type="submit" id="go">Fazer pré-inscrição e ver o investimento</button>
-   <p class="wa" style="margin-top:4px">Prefere tirar uma dúvida antes? <a id="waantes" href="https://wa.me/5544998810544?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20turma%202027%20do%20Eneagrama%20na%20Pr%C3%A1tica%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Fale com a equipe no WhatsApp</a>.</p>
+   <p class="wa" style="margin-top:4px">Prefere tirar uma dúvida antes? <a id="waantes" href="https://wa.me/5544998810544?text=Ol%C3%A1%2C%20Fernando%21%20Vi%20a%20p%C3%A1gina%20da%20turma%202027%20do%20Eneagrama%20na%20Pr%C3%A1tica%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Fale direto com o Fernando no WhatsApp</a>.</p>
   </form>
   <div class="ok" id="ok" role="status">
    <h3>Pré-inscrição feita.</h3>
    <div id="okpay" hidden>
     <p class="preco"><span>Investimento por participante</span><b id="preco"></b><em id="parc"></em><small id="lnota" hidden></small></p>
     <a class="btn" id="paylink" href="#" target="_blank" rel="noopener">Garantir minha vaga</a>
-    <p class="wa">A vaga fica garantida com o pagamento. Ficou alguma dúvida? <a id="walink2" href="#" target="_blank" rel="noopener">Fale com a equipe no WhatsApp</a>.</p>
+    <p class="wa">A vaga fica garantida com o pagamento. Ficou alguma dúvida? <a id="walink2" href="#" target="_blank" rel="noopener">Fale direto com o Fernando no WhatsApp</a>.</p>
    </div>
    <div id="okwa" hidden>
-    <p>Agora é só enviar a mensagem no WhatsApp para a equipe confirmar a sua vaga e passar as condições de pagamento.</p>
+    <p>Agora é só enviar a mensagem no WhatsApp para o Fernando confirmar a sua vaga e passar as condições de pagamento.</p>
     <a class="btn" id="walink" href="#" target="_blank" rel="noopener">Abrir o WhatsApp</a>
    </div>
-   <p class="wa">WhatsApp da FASS Educação: <b style="white-space:nowrap">(44) 99881-0544</b></p>
+   <p class="wa">WhatsApp do Fernando: <b style="white-space:nowrap">(44) 99881-0544</b></p>
   </div>
  </div>
 </section>
@@ -331,8 +331,8 @@ f.addEventListener("submit", e => {
   try { if (window.fbq) { const nm = d.nome.toLowerCase().split(/\s+/); const um = { ph: (digits.length <= 11 ? "55" : "") + digits, fn: nm[0], country: "br" }; if (d.email) um.em = d.email.toLowerCase(); if (nm.length > 1) um.ln = nm[nm.length - 1]; fbq("init", CONFIG.pixelId, um); } } catch (x) {}
   track("Lead", { content_name: "Eneagrama na Prática 2027" });
   const msg = (lote
-      ? "Olá! Fiz a pré-inscrição na turma 2027 do Eneagrama na Prática e tenho uma dúvida."
-      : "Olá! Fiz a pré-inscrição na turma 2027 do Eneagrama na Prática (início em 27/01) e quero garantir a minha vaga.")
+      ? "Olá, Fernando! Fiz a pré-inscrição na turma 2027 do Eneagrama na Prática e tenho uma dúvida."
+      : "Olá, Fernando! Fiz a pré-inscrição na turma 2027 do Eneagrama na Prática (início em 27/01) e quero garantir a minha vaga.")
     + "\n\nNome: " + d.nome + (d.empresa ? "\nEmpresa: " + d.empresa : "") + (d.cargo ? "\nCargo: " + d.cargo : "") + (d.email ? "\nE-mail: " + d.email : "");
   const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
   $("walink").href = wa; $("walink2").href = wa;
@@ -346,6 +346,7 @@ f.addEventListener("submit", e => {
   $("ok").scrollIntoView({ block: "center" });
 });
 $("waantes").addEventListener("click", () => track("Contact", { content_name: "Eneagrama na Prática 2027 · dúvida antes" }));
+$("walink2").addEventListener("click", () => track("Contact", { content_name: "Eneagrama na Prática 2027 · dúvida depois" }));
 (() => {
   const fim = Date.parse("2027-01-01T00:00:00-03:00"), d = Math.ceil((fim - Date.now()) / 86400000);
   const t = d > 1 ? "Pré-venda até 31/12 · faltam " + d + " dias" : d === 1 ? "Último dia da pré-venda: hoje, 31/12" : "Turma 2027 · início em 27/01 · 24 vagas";
