@@ -54,6 +54,7 @@ h2{font-size:clamp(28px,4vw,40px)}
 .sym .t{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.4s .3s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .note{font-size:14px;color:#A9CBD5;margin-top:14px}
+.urg{display:inline-block;margin:0 0 16px;padding:7px 14px;border-radius:999px;background:#F6C9A8;color:#0B2A36;font-weight:700;font-size:15px}
 @media(max-width:760px){.hg{grid-template-columns:1fr}.sym{max-width:300px;order:-1}}
 </style>
 <header class="hero band">
@@ -62,8 +63,9 @@ h2{font-size:clamp(28px,4vw,40px)}
   <div class="hg">
    <div>
     <p class="lab">Turma 2027 · início em 27 de janeiro</p>
+    <p class="urg" id="urg">Condição especial de pré-venda até 31/12</p>
     <h1>Eneagrama na Prática</h1>
-    <p class="lead">Oito quartas-feiras para o líder enxergar o padrão que decide por ele, na empresa e em casa, e escolher diferente.</p>
+    <p class="lead"><b style="color:#fff">O gargalo do seu time tem nome.</b> Em oito quartas-feiras, quem lidera ou trabalha com pessoas aprende a enxergar o padrão que decide no automático, no trabalho e em casa, e a escolher diferente.</p>
     <ul class="facts">
      <li><b>27/01/2027</b><span>quarta-feira, primeiro encontro</span></li>
      <li><b>8 encontros</b><span>toda quarta, semanas seguidas</span></li>
@@ -71,7 +73,7 @@ h2{font-size:clamp(28px,4vw,40px)}
      <li><b>24 vagas</b><span>turma pequena e próxima</span></li>
     </ul>
     <a class="btn" href="#inscricao">Fazer minha pré-inscrição</a>
-    <p class="note">Investimento e parcelamento aparecem logo depois da pré-inscrição.</p>
+    <p class="note">Em até 6x sem juros no cartão. O investimento aparece logo depois da pré-inscrição.</p>
    </div>
    <div class="sym"><svg viewBox="-10 -10 420 420" role="img" aria-label="Símbolo do Eneagrama: círculo com nove pontos, triângulo e hexagrama"><circle cx="200" cy="200" r="198" class="halo"/><circle cx="200" cy="200" r="170" class="c"/><polygon points="309.3,69.8 258.1,359.7 367.4,170.5 90.7,69.8 141.9,359.7 32.6,170.5" class="h"/><polygon points="347.2,285.0 52.8,285.0 200.0,30.0" class="t"/><circle cx="309.3" cy="69.8" r="7" class="d"/><circle cx="367.4" cy="170.5" r="7" class="d"/><circle cx="347.2" cy="285.0" r="7" class="d"/><circle cx="258.1" cy="359.7" r="7" class="d"/><circle cx="141.9" cy="359.7" r="7" class="d"/><circle cx="52.8" cy="285.0" r="7" class="d"/><circle cx="32.6" cy="170.5" r="7" class="d"/><circle cx="90.7" cy="69.8" r="7" class="d"/><circle cx="200.0" cy="30.0" r="7" class="d"/><g class="n"><text x="324.7" y="57.4">1</text><text x="391.1" y="172.3">2</text><text x="368.0" y="303.0">3</text><text x="266.4" y="388.3">4</text><text x="133.6" y="388.3">5</text><text x="32.0" y="303.0">6</text><text x="8.9" y="172.3">7</text><text x="75.3" y="57.4">8</text><text x="200.0" y="12.0">9</text></g></svg></div>
   </div>
@@ -120,7 +122,7 @@ h2{font-size:clamp(28px,4vw,40px)}
 <section class="para band">
  <div class="wrap">
   <p class="lab" style="color:var(--pet)">Para quem é</p>
-  <h2>Para o dono de empresa e o gestor que virou o gargalo.</h2>
+  <h2>Para quem lidera ou trabalha com pessoas e sente que virou o gargalo.</h2>
   <div class="pg">
    <div class="card"><h3>É para você se</h3><ul>
     <li>Explica a mesma coisa três vezes e cada um entende de um jeito</li>
@@ -232,14 +234,15 @@ input::placeholder{color:#9FC1CC}
 .preco span{font-size:15px;color:#A9CBD5}
 .preco b{font:700 clamp(34px,6vw,44px) "Space Grotesk",Arial,sans-serif;color:#fff}
 .preco em{font-style:normal;color:#D3E6EC}
-.preco small{font-size:15px;color:var(--aqua);margin-top:6px}
+.preco small{font-size:15px;color:#F6C9A8;margin-top:6px;font-weight:700}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
 <section class="ins band" id="inscricao">
  <div class="wrap">
   <p class="lab">Pré-inscrição · turma 2027</p>
   <h2>Garanta a sua vaga.</h2>
-  <p class="sub">Deixe os seus dados. Na tela seguinte você vê o investimento e já pode garantir a vaga pelo pagamento seguro, com cartão parcelado, Pix ou boleto.</p>
+  <p class="urg" id="urg2">Condição especial de pré-venda até 31/12</p>
+  <p class="sub">Deixe os seus dados. Na tela seguinte você vê o investimento e já pode garantir a vaga pelo pagamento seguro: em até 6x sem juros no cartão, Pix ou boleto.</p>
   <form id="f" novalidate>
    <label>Nome completo<input type="text" id="nome" name="nome" autocomplete="name" required></label>
    <div class="row">
@@ -252,7 +255,8 @@ input::placeholder{color:#9FC1CC}
    </div>
    <label class="ck"><input type="checkbox" id="lgpd" required><span>Autorizo a FASS Educação a entrar em contato comigo sobre esta turma, pelos dados acima.</span></label>
    <p class="err" id="err" role="alert"></p>
-   <button class="btn" type="submit" id="go">Fazer pré-inscrição</button>
+   <button class="btn" type="submit" id="go">Fazer pré-inscrição e ver o investimento</button>
+   <p class="wa" style="margin-top:4px">Prefere tirar uma dúvida antes? <a id="waantes" href="https://wa.me/5544998810544?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20turma%202027%20do%20Eneagrama%20na%20Pr%C3%A1tica%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Fale com a equipe no WhatsApp</a>.</p>
   </form>
   <div class="ok" id="ok" role="status">
    <h3>Pré-inscrição feita.</h3>
@@ -290,9 +294,9 @@ const CONFIG = {
   whatsapp: "5544998810544",   // WhatsApp da FASS Educação (Fernando)
   // Lotes: o primeiro vale até 31/12/2026 (o link do Asaas fecha nessa data); depois, o segundo.
   lotes: [
-    { ate: "2027-01-01T00:00:00-03:00", preco: "R$ 4.200", valor: 4200, link: "https://www.asaas.com/c/em4o2ywl45xrr4jw",
-      nota: "Condição de pré-venda até 31/12. A partir de 01/01, R$ 4.790." },
-    { ate: "2027-12-31T00:00:00-03:00", preco: "R$ 4.790", valor: 4790, link: "https://www.asaas.com/c/eft1lfvw7cp3h4uk", nota: "" }
+    { ate: "2027-01-01T00:00:00-03:00", preco: "6x de R$ 700", parc: "sem juros no cartão · ou R$ 4.200 no Pix ou boleto", valor: 4200, link: "https://www.asaas.com/c/em4o2ywl45xrr4jw",
+      nota: "Pré-venda até 31/12: você economiza R$ 590. A partir de 01/01, R$ 4.790." },
+    { ate: "2027-12-31T00:00:00-03:00", preco: "R$ 4.790", parc: "em até 6x sem juros no cartão, ou Pix e boleto", valor: 4790, link: "https://www.asaas.com/c/eft1lfvw7cp3h4uk", nota: "" }
   ],
   parcelas: "em até 6x sem juros no cartão, ou Pix e boleto",
   sheetEndpoint: "https://script.google.com/macros/s/AKfycbw0IUiw9u7IxVTLKmI1d64HFTsiuiV45xYXttuvvjrMcht0mzEuMuk2AqBpDAVBl9Qy3Q/exec", // planilha "Inscrições · Eneagrama na Prática 2027"
@@ -324,6 +328,7 @@ f.addEventListener("submit", e => {
   err.textContent = "";
   lead = Object.assign({ turma: "Eneagrama na Prática · 2027", pagina: location.href.split("?")[0] }, d, utm);
   grava({ etapa: "pré-inscrição" });
+  try { if (window.fbq) { const nm = d.nome.toLowerCase().split(/\s+/); const um = { ph: (digits.length <= 11 ? "55" : "") + digits, fn: nm[0], country: "br" }; if (d.email) um.em = d.email.toLowerCase(); if (nm.length > 1) um.ln = nm[nm.length - 1]; fbq("init", CONFIG.pixelId, um); } } catch (x) {}
   track("Lead", { content_name: "Eneagrama na Prática 2027" });
   const msg = (lote
       ? "Olá! Fiz a pré-inscrição na turma 2027 do Eneagrama na Prática e tenho uma dúvida."
@@ -332,7 +337,7 @@ f.addEventListener("submit", e => {
   const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
   $("walink").href = wa; $("walink2").href = wa;
   if (lote) {
-    $("preco").textContent = lote.preco; $("parc").textContent = CONFIG.parcelas; $("lnota").textContent = lote.nota; $("lnota").hidden = !lote.nota;
+    $("preco").textContent = lote.preco; $("parc").textContent = lote.parc || CONFIG.parcelas; $("lnota").textContent = lote.nota; $("lnota").hidden = !lote.nota;
     $("paylink").href = lote.link; $("okpay").hidden = false;
   } else {
     $("okwa").hidden = false;
@@ -340,6 +345,12 @@ f.addEventListener("submit", e => {
   f.hidden = true; $("ok").style.display = "block";
   $("ok").scrollIntoView({ block: "center" });
 });
+$("waantes").addEventListener("click", () => track("Contact", { content_name: "Eneagrama na Prática 2027 · dúvida antes" }));
+(() => {
+  const fim = Date.parse("2027-01-01T00:00:00-03:00"), d = Math.ceil((fim - Date.now()) / 86400000);
+  const t = d > 1 ? "Pré-venda até 31/12 · faltam " + d + " dias" : d === 1 ? "Último dia da pré-venda: hoje, 31/12" : "Turma 2027 · início em 27/01 · 24 vagas";
+  ["urg", "urg2"].forEach(id => { const e = $(id); if (e) e.textContent = t; });
+})();
 $("paylink").addEventListener("click", () => { grava({ etapa: "clicou em pagar" }); track("InitiateCheckout", { content_name: "Eneagrama na Prática 2027", value: lote ? lote.valor : 0, currency: "BRL" }); });
 }
 </script>
