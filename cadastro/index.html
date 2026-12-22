@@ -227,7 +227,7 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;acc
 const CONFIG = {
   whatsapp: "5544998810544",
   turma: "Eneagrama na Prática · Turma 27/01/2027",
-  sheetEndpoint: "" // planilha "Cadastros · Eneagrama na Prática 2027"
+  sheetEndpoint: "https://script.google.com/macros/s/AKfycbw0IUiw9u7IxVTLKmI1d64HFTsiuiV45xYXttuvvjrMcht0mzEuMuk2AqBpDAVBl9Qy3Q/exec" // planilha "Inscrições · Eneagrama na Prática 2027", aba "Cadastros"
 };
 const $ = id => document.getElementById(id);
 const wa = t => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t);
@@ -302,23 +302,27 @@ form.addEventListener("submit", e => {
     form.hidden = true; $("duv").hidden = true; $("ok").hidden = false;
     $("ok").scrollIntoView({ block: "center" });
   };
-  if (!CONFIG.sheetEndpoint) {
-    // Enquanto a planilha não está ligada, o cadastro segue para o Fernando pelo WhatsApp.
-    const L = [["Nome", d.nome], ["Como prefere ser chamado(a)", d.apelido], ["E-mail", d.email], ["WhatsApp", d.whatsapp], ["Cidade", d.cidade],
+  const L = [["Nome", d.nome], ["Como prefere ser chamado(a)", d.apelido], ["E-mail", d.email], ["WhatsApp", d.whatsapp], ["Cidade", d.cidade],
       ["Empresa", d.empresa], ["Cargo", d.cargo], ["Área", d.area], ["Tempo na empresa", d.tempo], ["Lidera pessoas", d.lidera],
       ["Quem paga", d.pagador], ["Responsável pelo pagamento", d.resp_nome], ["Cargo do responsável", d.resp_cargo], ["E-mail do responsável", d.resp_email], ["WhatsApp do responsável", d.resp_whats],
       ["Contato com o Eneagrama", d.contato], ["Tipo", d.tipo], ["O que quero levar", d.objetivo], ["Como conheci", d.origem], ["Indicado por", d.indicacao]]
       .filter(x => x[1]).map(x => x[0] + ": " + x[1]).join("\n");
+  const viaWhats = () => {
+    // Sem planilha (ou se o envio falhar), o cadastro segue para o Fernando pelo WhatsApp.
     done();
     $("okt").textContent = "Falta só um passo, " + (d.apelido || d.nome).split(/\s+/)[0] + ".";
     $("okp1").textContent = "Toque no botão abaixo para enviar o seu cadastro ao Fernando pelo WhatsApp. A mensagem já vai pronta com os seus dados.";
     $("okwa").textContent = "Enviar meu cadastro pelo WhatsApp";
     $("okwa").href = wa("Olá, Fernando! Este é o meu cadastro para a turma de 27/01/2027 do Eneagrama na Prática:\n\n" + L);
-    return;
-  }
+  };
+  if (!CONFIG.sheetEndpoint) { viaWhats(); return; }
   fetch(CONFIG.sheetEndpoint, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(d) })
-    .then(done)
-    .catch(() => { $("go").disabled = false; err.textContent = "Não conseguimos enviar agora. Confira a sua internet e tente de novo, ou fale com o Fernando no WhatsApp."; });
+    .then(() => {
+      done();
+      // O cadastro já está na planilha; a mensagem ao Fernando leva os dados como cópia.
+      $("okwa").href = wa("Olá, Fernando! Acabei de fazer o meu cadastro na turma de 27/01/2027 do Eneagrama na Prática:\n\n" + L);
+    })
+    .catch(viaWhats);
 });
 }
 </script>
