@@ -361,8 +361,9 @@ f.addEventListener("submit", e => {
   err.textContent = "";
   lead = Object.assign({ turma: "Eneagrama na Prática · 2027", pagina: location.href.split("?")[0], email: "", empresa: "", cargo: "" }, d, utm);
   grava({ etapa: "pré-inscrição" });
-  track("Lead", { content_name: "Eneagrama na Prática 2027" });
+  // dados de correspondência (telefone e nome) antes do Lead, para o Meta ligar o cadastro ao clique no anúncio
   try { if (window.fbq && CONFIG.pixelId) { const nm = d.nome.toLowerCase().split(/\s+/); const um = { ph: (digits.length <= 11 ? "55" : "") + digits, fn: nm[0], country: "br" }; if (nm.length > 1) um.ln = nm[nm.length - 1]; fbq("init", CONFIG.pixelId, um); } } catch (x) {}
+  track("Lead", { content_name: "Eneagrama na Prática 2027" });
   const msg = (lote
       ? "Olá, Fernando! Fiz a pré-inscrição na turma 2027 do Eneagrama na Prática e tenho uma dúvida."
       : "Olá, Fernando! Fiz a pré-inscrição na turma 2027 do Eneagrama na Prática (início em 27/01) e quero garantir a minha vaga.")
